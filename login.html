@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Acceso privado al juego de crítica y trivia de Archivo de lo imposible." />
+    <meta name="theme-color" content="#05070b" />
+    <title>¿Eres Cristian? — Archivo de lo imposible</title>
+    <link rel="stylesheet" href="login.css" />
+    <script src="login.js" defer></script>
+  </head>
+  <body>
+    <div class="login-noise" aria-hidden="true"></div>
+    <a class="back-home" href="/">← Volver al museo</a>
+
+    <main class="login-shell">
+      <section class="invitation" aria-labelledby="login-title">
+        <p class="eyebrow">Archivo reservado · Invitado 01</p>
+        <div class="question-mark" aria-hidden="true">?</div>
+        <h1 id="login-title">¿Eres<br /><em>Cristian?</em></h1>
+        <p class="invitation-copy">
+          Cinco mundos afirman que eres un experto. Uno de ellos miente.
+          Identifícate para descubrir cuál sospecha de ti.
+        </p>
+
+        <form class="login-form" data-login-form>
+          <label>
+            <span>Usuario</span>
+            <input name="username" type="text" autocomplete="username" required />
+          </label>
+          <label>
+            <span>Contraseña</span>
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button type="submit" data-login-button>
+            <span>Abrir el archivo prohibido</span><span aria-hidden="true">↗</span>
+          </button>
+          <p class="form-status" data-login-status aria-live="polite"></p>
+        </form>
+      </section>
+
+      <aside class="case-file" aria-label="Expediente de acceso">
+        <p>Expediente</p>
+        <strong>CR–05</strong>
+        <dl>
+          <div><dt>Sospechoso</dt><dd>Cristian</dd></div>
+          <div><dt>Universos</dt><dd>05</dd></div>
+          <div><dt>Riesgo</dt><dd>Experto</dd></div>
+          <div><dt>Prueba</dt><dd>Crítica + trivia</dd></div>
+        </dl>
+        <blockquote>“Si respondes todo con seguridad, eso también será usado en tu contra.”</blockquote>
+      </aside>
+    </main>
+  </body>
+</html>
+

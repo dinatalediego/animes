@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Árbol privado de decisiones, crítica y trivia para cinco universos inolvidables." />
+    <meta name="theme-color" content="#080b12" />
+    <title>El archivo prohibido — Juego para Cristian</title>
+    <link rel="stylesheet" href="game.css" />
+    <script src="game-data.js" defer></script>
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <div class="game-grain" aria-hidden="true"></div>
+    <div class="auth-loading" data-auth-loading>Verificando identidad del sospechoso…</div>
+
+    <div class="game-app" data-game-app hidden>
+      <header class="game-header">
+        <a href="/" class="game-brand"><span>A</span><strong>Archivo prohibido</strong></a>
+        <div class="session-controls">
+          <span data-player-name>Cristian · Invitado 01</span>
+          <button type="button" data-logout>Cerrar archivo</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="game-hero" aria-labelledby="game-title">
+          <div>
+            <p class="eyebrow">Acceso confirmado · Nivel experto</p>
+            <h1 id="game-title">Cinco mundos.<br /><em>Cinco sospechas.</em></h1>
+          </div>
+          <p>
+            Elige una serie. Cada respuesta cambia la crítica que recibirás,
+            conduce a una trivia y deja un veredicto en tu expediente.
+          </p>
+        </section>
+
+        <section class="universe-select" aria-labelledby="select-title" data-select-section>
+          <div class="section-heading">
+            <p>01 · Selección</p>
+            <h2 id="select-title">¿Qué universo<br />te conoce mejor?</h2>
+            <span data-completion-summary>0 de 5 expedientes resueltos</span>
+          </div>
+          <div class="universe-grid" data-universe-grid></div>
+        </section>
+
+        <section class="decision-room" data-decision-room hidden aria-live="polite">
+          <div class="tree-map">
+            <div class="tree-heading">
+              <span data-series-seal>OP</span>
+              <div>
+                <small>Árbol activo</small>
+                <strong data-series-name>One Piece</strong>
+              </div>
+            </div>
+            <ol data-path-list></ol>
+            <button type="button" data-change-universe>← Cambiar de universo</button>
+          </div>
+
+          <article class="decision-node" data-decision-node>
+            <p class="node-kind" data-node-kind></p>
+            <h2 data-node-title></h2>
+            <p class="node-body" data-node-body></p>
+            <div class="choice-list" data-choice-list></div>
+            <div class="choice-feedback" data-choice-feedback hidden>
+              <span data-feedback-tag></span>
+              <p data-feedback-text></p>
+              <button type="button" data-continue>Continuar <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
+
+          <aside class="case-meter">
+            <p>Expediente actual</p>
+            <strong data-score>00</strong>
+            <span>puntos de lectura crítica</span>
+            <dl>
+              <div><dt>Decisiones</dt><dd data-decision-count>0</dd></div>
+              <div><dt>Ruta</dt><dd data-route-name>Sin iniciar</dd></div>
+            </dl>
+          </aside>
+        </section>
+
+        <section class="result-room" data-result-room hidden aria-live="polite">
+          <p class="eyebrow">Veredicto registrado</p>
+          <div class="result-grid">
+            <div>
+              <span class="result-seal" data-result-seal></span>
+              <h2 data-result-title></h2>
+            </div>
+            <div class="result-copy">
+              <p data-result-verdict></p>
+              <strong><span data-result-score></span> / 6</strong>
+              <p data-result-path></p>
+              <div class="result-actions">
+                <button type="button" data-replay>Repetir expediente</button>
+                <button type="button" data-next-universe>Siguiente universo</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="scoreboard" aria-labelledby="score-title">
+          <div class="section-heading">
+            <p>02 · Evidencia</p>
+            <h2 id="score-title">El expediente<br />de Cristian.</h2>
+            <span>Mejor puntuación conservada en este dispositivo</span>
+          </div>
+          <div class="score-grid" data-score-grid></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+
