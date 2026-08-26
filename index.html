@@ -27,6 +27,7 @@
       <nav aria-label="Navegación principal">
         <a href="#museo">Las salas</a>
         <a href="#indice">Los recuerdos</a>
+        <a href="#archivo-personal">Mi archivo</a>
       </nav>
       <span class="header-edition">Edición 01</span>
     </header>
@@ -78,10 +79,12 @@
         <div class="universe-rail" role="tablist" aria-label="Elegir universo" data-universe-tabs></div>
 
         <article class="exhibition" role="tabpanel" aria-live="polite" data-exhibition>
+          <div class="room-atmosphere" aria-hidden="true" data-room-atmosphere></div>
           <div class="exhibition-heading">
             <div>
               <p class="room-number" data-room-number>Sala 01</p>
               <p class="room-japanese" data-room-japanese>ひとつなぎの大秘宝</p>
+              <p class="room-signature" data-room-signature>Bitácora del amanecer</p>
             </div>
             <div class="room-seal" data-room-seal aria-hidden="true">OP</div>
           </div>
@@ -104,6 +107,15 @@
               <div class="plaque-question">
                 <span>Lo que permanece</span>
                 <strong data-memory-legacy></strong>
+              </div>
+              <div class="visitor-decision">
+                <span>Tu decisión</span>
+                <button type="button" data-save-memory aria-pressed="false">
+                  Elegir como mi momento esencial
+                </button>
+                <p data-decision-status aria-live="polite">
+                  Todavía no has elegido un recuerdo esencial en esta sala.
+                </p>
               </div>
             </aside>
           </div>
@@ -128,8 +140,28 @@
         <div class="memory-grid" data-memory-grid></div>
       </section>
 
+      <section class="personal-archive" id="archivo-personal" aria-labelledby="personal-title">
+        <div class="section-intro personal-intro">
+          <p class="section-number">III · Tu archivo</p>
+          <h2 id="personal-title">De mirar<br />a elegir.</h2>
+          <p>
+            Cada sala termina en una decisión. Tus elecciones quedan reunidas
+            aquí para mostrar qué significado conservas de cada historia.
+          </p>
+        </div>
+
+        <ol class="decision-path" aria-label="Camino de la experiencia">
+          <li><span>01 · Dato</span><strong>Recorre los tres momentos</strong></li>
+          <li><span>02 · Decisión</span><strong>Elige el que permanece</strong></li>
+          <li><span>03 · Resultado</span><strong>Observa tu archivo personal</strong></li>
+        </ol>
+
+        <p class="personal-summary" data-personal-summary aria-live="polite"></p>
+        <div class="personal-grid" data-personal-grid></div>
+      </section>
+
       <section class="final-room" aria-labelledby="final-title">
-        <p class="section-number">III · La salida</p>
+        <p class="section-number">IV · La salida</p>
         <h2 id="final-title">
           Lo fantástico nunca fue solo el poder.
           <span>Fue lo que decidieron hacer con él.</span>

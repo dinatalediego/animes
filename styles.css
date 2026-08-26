@@ -8,6 +8,11 @@
   --line-strong: rgba(240, 233, 218, 0.42);
   --accent: #e6b85c;
   --accent-soft: #ffe1a0;
+  --room-bg: #061827;
+  --room-surface: #0b2332;
+  --room-paper: #fff4d5;
+  --room-muted: #b9c8cb;
+  --room-line: rgba(255, 225, 160, 0.24);
   --serif: Iowan Old Style, Baskerville, "Times New Roman", serif;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -312,10 +317,55 @@ a {
 }
 
 .museum {
+  --paper: var(--room-paper);
+  --paper-soft: var(--room-muted);
+  --line: var(--room-line);
+  --line-strong: color-mix(in srgb, var(--room-paper) 42%, transparent);
   background:
-    radial-gradient(circle at 74% 42%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 30%),
-    var(--ink);
-  transition: background 420ms ease;
+    radial-gradient(circle at 74% 42%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 30%),
+    var(--room-bg);
+  color: var(--room-paper);
+  transition: background 420ms ease, color 320ms ease;
+}
+
+body[data-universe="one-piece"] .museum {
+  background:
+    radial-gradient(ellipse at 78% 28%, rgba(230, 184, 92, 0.2), transparent 22%),
+    linear-gradient(172deg, transparent 0 58%, rgba(111, 183, 255, 0.1) 58.2% 60%, transparent 60.2%),
+    linear-gradient(188deg, transparent 0 69%, rgba(111, 183, 255, 0.08) 69.2% 71%, transparent 71.2%),
+    var(--room-bg);
+}
+
+body[data-universe="naruto"] .museum {
+  background:
+    linear-gradient(116deg, transparent 0 63%, rgba(230, 122, 74, 0.12) 63.2% 64%, transparent 64.2%),
+    repeating-linear-gradient(104deg, transparent 0 72px, rgba(255, 192, 159, 0.025) 73px 74px),
+    var(--room-bg);
+}
+
+body[data-universe="dragon-ball"] .museum {
+  background:
+    radial-gradient(circle at 80% 40%, rgba(111, 183, 255, 0.2), transparent 17%),
+    radial-gradient(circle at 80% 40%, transparent 0 25%, rgba(111, 183, 255, 0.08) 25.3% 25.8%, transparent 26%),
+    linear-gradient(145deg, transparent 44%, rgba(185, 220, 255, 0.05) 44.2% 44.6%, transparent 44.8%),
+    var(--room-bg);
+}
+
+body[data-universe="avatar"] .museum {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(107, 212, 194, 0.18), transparent 20%),
+    radial-gradient(circle at 86% 22%, rgba(218, 106, 76, 0.12), transparent 19%),
+    radial-gradient(circle at 18% 82%, rgba(94, 125, 92, 0.13), transparent 18%),
+    radial-gradient(circle at 84% 82%, rgba(111, 183, 255, 0.12), transparent 20%),
+    var(--room-bg);
+}
+
+body[data-universe="death-note"] .museum {
+  background:
+    radial-gradient(circle at 78% 36%, rgba(214, 90, 104, 0.17), transparent 17%),
+    linear-gradient(90deg, transparent 49.9%, rgba(214, 90, 104, 0.05) 50%, transparent 50.1%),
+    repeating-linear-gradient(0deg, transparent 0 58px, rgba(255, 255, 255, 0.018) 59px 60px),
+    var(--room-bg);
 }
 
 .section-intro {
@@ -381,7 +431,7 @@ a {
 
 .universe-tab span {
   margin-bottom: 1.1rem;
-  color: var(--accent);
+  color: var(--tab-accent);
   font-size: 0.58rem;
   letter-spacing: 0.18em;
 }
@@ -408,11 +458,33 @@ a {
 }
 
 .universe-tab[aria-selected="true"] {
-  box-shadow: inset 0 3px 0 var(--accent);
+  box-shadow: inset 0 3px 0 var(--tab-accent);
 }
 
 .exhibition {
+  position: relative;
+  isolation: isolate;
   padding-top: 3.5rem;
+  overflow: hidden;
+  transition: background 360ms ease;
+}
+
+.room-atmosphere {
+  position: absolute;
+  z-index: -1;
+  top: 18rem;
+  right: -1.5rem;
+  max-width: 75vw;
+  color: color-mix(in srgb, var(--accent) 9%, transparent);
+  font-family: var(--serif);
+  font-size: clamp(4rem, 11vw, 12rem);
+  font-style: italic;
+  letter-spacing: -0.06em;
+  line-height: 0.78;
+  text-align: right;
+  text-transform: uppercase;
+  pointer-events: none;
+  writing-mode: vertical-rl;
 }
 
 .exhibition-heading {
@@ -433,6 +505,15 @@ a {
   font-family: var(--serif);
   font-size: 0.8rem;
   letter-spacing: 0.18em;
+}
+
+.room-signature {
+  margin: 0.55rem 0 0;
+  color: var(--accent-soft);
+  font-size: 0.6rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .room-seal {
@@ -481,6 +562,39 @@ a {
   letter-spacing: -0.06em;
   line-height: 0.9;
   text-wrap: balance;
+  transition: color 240ms ease, font-family 240ms ease, letter-spacing 240ms ease;
+}
+
+.exhibition[data-universe="one-piece"] .memory-stage h3 {
+  font-style: italic;
+}
+
+.exhibition[data-universe="naruto"] .memory-stage h3 {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  letter-spacing: -0.025em;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.exhibition[data-universe="dragon-ball"] .memory-stage h3 {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-style: italic;
+  letter-spacing: -0.055em;
+  line-height: 0.84;
+  text-shadow: 0 0 32px color-mix(in srgb, var(--accent) 22%, transparent);
+  text-transform: uppercase;
+}
+
+.exhibition[data-universe="avatar"] .memory-stage h3 {
+  font-family: Palatino, "Palatino Linotype", var(--serif);
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+
+.exhibition[data-universe="death-note"] .memory-stage h3 {
+  font-family: Didot, "Bodoni MT", var(--serif);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
 }
 
 .memory-scene {
@@ -531,11 +645,36 @@ a {
   border-style: dashed;
 }
 
+.exhibition[data-universe="naruto"] .stage-orbit {
+  border-radius: 2%;
+  transform: rotate(18deg);
+}
+
+.exhibition[data-universe="dragon-ball"] .stage-orbit {
+  box-shadow: 0 0 42px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.exhibition[data-universe="avatar"] .stage-orbit-one {
+  border-radius: 46% 54% 44% 56%;
+}
+
+.exhibition[data-universe="avatar"] .stage-orbit-two {
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+.exhibition[data-universe="death-note"] .stage-orbit-one {
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  border-style: dashed;
+}
+
 .museum-plaque {
   position: relative;
   padding: 2rem;
   border: 1px solid var(--line-strong);
-  background: rgba(4, 6, 10, 0.68);
+  background: color-mix(in srgb, var(--room-surface) 88%, transparent);
+  color: var(--room-paper);
+  backdrop-filter: blur(14px);
 }
 
 .museum-plaque::before {
@@ -580,6 +719,54 @@ a {
 .plaque-question span,
 .plaque-question strong {
   display: block;
+}
+
+.visitor-decision {
+  position: relative;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.visitor-decision > span {
+  display: block;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+  font-size: 0.58rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.visitor-decision button {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent-soft);
+  cursor: pointer;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.visitor-decision button:hover,
+.visitor-decision button:focus-visible,
+.visitor-decision button[aria-pressed="true"] {
+  outline: none;
+  background: var(--accent);
+  color: var(--room-bg);
+}
+
+.visitor-decision p {
+  margin: 0.8rem 0 0;
+  color: var(--paper-soft);
+  font-family: var(--serif);
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .plaque-question span {
@@ -733,6 +920,33 @@ a {
   display: block;
 }
 
+.index-card[data-card-universe="naruto"] strong,
+.personal-card[data-card-universe="naruto"] > strong {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.index-card[data-card-universe="dragon-ball"] strong,
+.personal-card[data-card-universe="dragon-ball"] > strong {
+  font-family: "Arial Black", Arial, sans-serif;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.index-card[data-card-universe="avatar"] strong,
+.personal-card[data-card-universe="avatar"] > strong {
+  font-family: Palatino, "Palatino Linotype", var(--serif);
+}
+
+.index-card[data-card-universe="death-note"] strong,
+.personal-card[data-card-universe="death-note"] > strong {
+  font-family: Didot, "Bodoni MT", var(--serif);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
 .index-code {
   margin-bottom: 3.4rem;
   color: #8a847b;
@@ -764,6 +978,167 @@ a {
   bottom: 1.5rem;
   font-family: var(--serif);
   font-size: 1.1rem;
+}
+
+.personal-archive {
+  position: relative;
+  padding: 9rem 4vw;
+  background: #090c13;
+  color: var(--paper);
+}
+
+.personal-intro {
+  margin-bottom: 4rem;
+}
+
+.decision-path {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 4rem;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  list-style: none;
+}
+
+.decision-path li {
+  min-height: 122px;
+  padding: 1.3rem;
+  border-right: 1px solid var(--line);
+}
+
+.decision-path li:last-child {
+  border-right: 0;
+}
+
+.decision-path span,
+.decision-path strong {
+  display: block;
+}
+
+.decision-path span {
+  margin-bottom: 1.3rem;
+  color: #e8c987;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.decision-path strong {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  font-weight: 400;
+}
+
+.personal-summary {
+  max-width: 760px;
+  margin: 0 0 2rem;
+  color: var(--paper-soft);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.6;
+}
+
+.personal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line);
+}
+
+.personal-card {
+  position: relative;
+  display: flex;
+  min-height: 360px;
+  flex-direction: column;
+  padding: 1.4rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--card-accent) 12%, transparent), transparent 44%),
+    rgba(255, 255, 255, 0.015);
+}
+
+.personal-card.is-defined::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  background: var(--card-accent);
+  content: "";
+}
+
+.personal-code,
+.personal-card small,
+.personal-card > strong {
+  display: block;
+}
+
+.personal-code {
+  min-height: 2.2rem;
+  margin-bottom: 3.4rem;
+  color: #817e78;
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.personal-card small {
+  margin-bottom: 0.6rem;
+  color: var(--card-accent);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.personal-card > strong {
+  min-height: 4.3rem;
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.personal-card > p {
+  margin: 1.2rem 0 1.5rem;
+  color: var(--paper-soft);
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.personal-card.is-empty {
+  opacity: 0.62;
+}
+
+.personal-card button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding: 0.8rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.personal-card button:hover,
+.personal-card button:focus-visible {
+  outline: none;
+  color: var(--card-accent);
 }
 
 .final-room {
@@ -881,6 +1256,10 @@ footer p {
   .memory-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .personal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 680px) {
@@ -929,7 +1308,8 @@ footer p {
   }
 
   .museum,
-  .memory-index {
+  .memory-index,
+  .personal-archive {
     padding: 6rem 1.1rem;
   }
 
@@ -994,6 +1374,10 @@ footer p {
     margin-left: 0;
   }
 
+  .room-atmosphere {
+    display: none;
+  }
+
   .memory-navigation {
     grid-template-columns: 48px minmax(0, 1fr) 48px;
     margin-right: -1.1rem;
@@ -1013,6 +1397,25 @@ footer p {
 
   .memory-grid {
     grid-template-columns: 1fr;
+  }
+
+  .decision-path,
+  .personal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .decision-path li {
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .decision-path li:last-child {
+    border-bottom: 0;
+  }
+
+  .personal-card {
+    min-height: 300px;
   }
 
   .index-card {

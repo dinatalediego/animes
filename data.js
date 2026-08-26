@@ -8,6 +8,16 @@ globalThis.ANIME_ARCHIVE = [
     theme: "El mar y la libertad",
     accent: "#e6b85c",
     accentSoft: "#ffe1a0",
+    signature: "Bitácora del amanecer",
+    atmosphere: "Marea · promesa · libertad",
+    palette: {
+      room: "#061827",
+      surface: "#0b2332",
+      paper: "#fff4d5",
+      muted: "#b9c8cb",
+      line: "rgba(255, 225, 160, 0.24)",
+      themeColor: "#061827",
+    },
     moments: [
       {
         act: "El origen",
@@ -53,6 +63,16 @@ globalThis.ANIME_ARCHIVE = [
     theme: "La voluntad de ser visto",
     accent: "#e67a4a",
     accentSoft: "#ffc09f",
+    signature: "Pergamino de la voluntad",
+    atmosphere: "Tinta · disciplina · fuego",
+    palette: {
+      room: "#1c0d08",
+      surface: "#2b140c",
+      paper: "#fff0df",
+      muted: "#d6b8a6",
+      line: "rgba(255, 192, 159, 0.24)",
+      themeColor: "#1c0d08",
+    },
     moments: [
       {
         act: "La revelación",
@@ -98,6 +118,16 @@ globalThis.ANIME_ARCHIVE = [
     theme: "La energía de superar el límite",
     accent: "#6fb7ff",
     accentSoft: "#b9dcff",
+    signature: "Cámara de energía",
+    atmosphere: "Pulso · ruptura · ascenso",
+    palette: {
+      room: "#061622",
+      surface: "#0a293b",
+      paper: "#eef8ff",
+      muted: "#a9c9df",
+      line: "rgba(111, 183, 255, 0.28)",
+      themeColor: "#061622",
+    },
     moments: [
       {
         act: "El despertar",
@@ -143,6 +173,16 @@ globalThis.ANIME_ARCHIVE = [
     theme: "El equilibrio entre poder y compasión",
     accent: "#6bd4c2",
     accentSoft: "#baf7eb",
+    signature: "Archivo de los cuatro elementos",
+    atmosphere: "Aire · agua · tierra · fuego",
+    palette: {
+      room: "#e9dfc5",
+      surface: "#f6eedb",
+      paper: "#1c2924",
+      muted: "#596b62",
+      line: "rgba(28, 41, 36, 0.24)",
+      themeColor: "#e9dfc5",
+    },
     moments: [
       {
         act: "La cicatriz",
@@ -188,6 +228,16 @@ globalThis.ANIME_ARCHIVE = [
     theme: "El límite de la justicia",
     accent: "#d65a68",
     accentSoft: "#ffb0b8",
+    signature: "Expediente del juicio",
+    atmosphere: "Silencio · cálculo · veredicto",
+    palette: {
+      room: "#050506",
+      surface: "#111115",
+      paper: "#f5efea",
+      muted: "#aaa3a3",
+      line: "rgba(214, 90, 104, 0.28)",
+      themeColor: "#050506",
+    },
     moments: [
       {
         act: "La tentación",
