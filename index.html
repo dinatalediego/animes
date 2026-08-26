@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Un museo nocturno para volver a los momentos inolvidables de One Piece, Naruto, Dragon Ball, Avatar y Death Note."
+    />
+    <meta name="theme-color" content="#080b12" />
+    <title>Archivo de lo imposible — Museo de anime</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#museo">Saltar al museo</a>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#inicio" aria-label="Volver al inicio">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>
+          <strong>Archivo</strong>
+          <small>de lo imposible</small>
+        </span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#museo">Las salas</a>
+        <a href="#indice">Los recuerdos</a>
+      </nav>
+      <span class="header-edition">Edición 01</span>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <img
+          class="hero-art"
+          src="assets/anime-memory-atlas.webp"
+          alt="Un paisaje nocturno que reúne cinco viajes legendarios: mar, shinobi, energía, elementos y un duelo mental."
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p class="kicker">Museo personal · 5 universos · 15 recuerdos</p>
+          <h1 id="hero-title">Archivo de<br /><em>lo imposible</em></h1>
+          <p class="hero-intro">
+            Hay escenas que terminan y otras que se quedan viviendo dentro de
+            nosotros. Este museo existe para volver a estas últimas.
+          </p>
+          <a class="primary-link" href="#museo">
+            <span>Entrar a la primera sala</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <ol class="hero-index" aria-label="Universos del archivo">
+          <li><span>01</span> Mar</li>
+          <li><span>02</span> Voluntad</li>
+          <li><span>03</span> Energía</li>
+          <li><span>04</span> Equilibrio</li>
+          <li><span>05</span> Juicio</li>
+        </ol>
+
+        <p class="scroll-note" aria-hidden="true">Desplázate para recordar</p>
+      </section>
+
+      <section class="museum" id="museo" aria-labelledby="museum-title">
+        <div class="section-intro">
+          <p class="section-number">I · Las salas</p>
+          <h2 id="museum-title">Cinco mundos.<br />Una memoria.</h2>
+          <p>
+            Elige un universo y recorre sus tres recuerdos. No son resúmenes:
+            son los instantes en que una historia cambió de gravedad.
+          </p>
+        </div>
+
+        <div class="universe-rail" role="tablist" aria-label="Elegir universo" data-universe-tabs></div>
+
+        <article class="exhibition" role="tabpanel" aria-live="polite" data-exhibition>
+          <div class="exhibition-heading">
+            <div>
+              <p class="room-number" data-room-number>Sala 01</p>
+              <p class="room-japanese" data-room-japanese>ひとつなぎの大秘宝</p>
+            </div>
+            <div class="room-seal" data-room-seal aria-hidden="true">OP</div>
+          </div>
+
+          <div class="exhibition-grid">
+            <div class="memory-stage">
+              <div class="stage-orbit stage-orbit-one" aria-hidden="true"></div>
+              <div class="stage-orbit stage-orbit-two" aria-hidden="true"></div>
+              <span class="memory-count" data-memory-count>01 / 03</span>
+              <p class="memory-act" data-memory-act>El origen</p>
+              <h3 data-memory-title>El sombrero que abre el mar</h3>
+              <p class="memory-scene" data-memory-scene></p>
+              <div class="memory-pulse" data-memory-pulse></div>
+            </div>
+
+            <aside class="museum-plaque" aria-label="Placa del recuerdo">
+              <p class="plaque-label">Pieza seleccionada</p>
+              <p class="plaque-arc" data-memory-arc></p>
+              <p class="plaque-meaning" data-memory-meaning></p>
+              <div class="plaque-question">
+                <span>Lo que permanece</span>
+                <strong data-memory-legacy></strong>
+              </div>
+            </aside>
+          </div>
+
+          <div class="memory-navigation">
+            <button class="arrow-button" type="button" data-prev aria-label="Recuerdo anterior">←</button>
+            <div class="moment-list" role="tablist" aria-label="Recuerdos de la sala" data-moment-list></div>
+            <button class="arrow-button" type="button" data-next aria-label="Siguiente recuerdo">→</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="memory-index" id="indice" aria-labelledby="index-title">
+        <div class="section-intro section-intro-index">
+          <p class="section-number">II · El inventario</p>
+          <h2 id="index-title">Quince instantes<br />contra el olvido.</h2>
+          <p>
+            Un mapa compacto de escenas que convirtieron poder, pérdida,
+            amistad, justicia y libertad en algo personal.
+          </p>
+        </div>
+        <div class="memory-grid" data-memory-grid></div>
+      </section>
+
+      <section class="final-room" aria-labelledby="final-title">
+        <p class="section-number">III · La salida</p>
+        <h2 id="final-title">
+          Lo fantástico nunca fue solo el poder.
+          <span>Fue lo que decidieron hacer con él.</span>
+        </h2>
+        <p>
+          Un sombrero prestado. Un peso que cae. Una transformación nacida del
+          dolor. Cuatro elementos en equilibrio. Un cuaderno capaz de tentar a
+          cualquiera. Los recordamos porque, por un instante, hicieron visible
+          una elección humana.
+        </p>
+        <a class="primary-link primary-link-dark" href="#inicio">
+          <span>Volver al comienzo</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Archivo de lo imposible · Una experiencia personal de Diego Di Natale</p>
+      <p>Homenaje de fans. Las obras y personajes pertenecen a sus respectivos creadores.</p>
+    </footer>
+  </body>
+</html>

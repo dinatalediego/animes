@@ -1,0 +1,10 @@
+{
+  "name": "archivo-de-lo-imposible",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Museo interactivo de recuerdos inolvidables del anime.",
+  "scripts": {
+    "check": "node --check data.js && node --check app.js && node scripts/validate.mjs",
+    "dev": "npx --yes serve ."
+  }
+}
